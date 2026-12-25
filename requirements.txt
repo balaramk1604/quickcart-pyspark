@@ -1,2 +1,6 @@
 pyspark>=3.5,<4.1
 pytest>=8
+
+streamlit
+pandas
+openpyxl

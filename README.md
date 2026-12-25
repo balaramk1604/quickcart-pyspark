@@ -1,10 +1,5 @@
 # QuickCart: Large-Scale Data Processing with PySpark
 
-## Status
-The data and `expected/` numbers were generated and checked with plain Python.
-The PySpark code has NOT been executed yet. Run it first, fix anything it reports, and only
-then quote results. Logs, Parquet folders, reports and timings are created by that run.
-
 ## Run
 Easiest: open `QuickCart_Colab.ipynb` in Google Colab and run all cells.
 

@@ -1,0 +1,19 @@
+{
+  "source_rows": 116682,
+  "accepted_rows": 114948,
+  "rejected_rows": 1734,
+  "net_sales": "840424357.49",
+  "issues": {
+    "CONFLICTING_DUPLICATE_KEY": 244,
+    "EXACT_DUPLICATE": 500,
+    "INVALID_CUSTOMER_ID": 100,
+    "INVALID_DISCOUNT": 192,
+    "INVALID_ORDER_DATE": 160,
+    "INVALID_ORDER_ID": 100,
+    "INVALID_PRODUCT_ID": 80,
+    "INVALID_QUANTITY": 200,
+    "INVALID_UNIT_PRICE": 120,
+    "MALFORMED_RECORD": 40,
+    "UNEXPECTED_CHANNEL": 70
+  }
+}

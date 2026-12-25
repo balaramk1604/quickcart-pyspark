@@ -1,0 +1,5 @@
+dataset,source,accepted,rejected,new,changed,unchanged
+orders,7372,7372,0,0,0,7372
+customers,60,60,0,0,0,60
+payments,2562,2562,0,0,0,2562
+deliveries,2390,2390,0,0,0,2390

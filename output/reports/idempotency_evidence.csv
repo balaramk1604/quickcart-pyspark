@@ -1,0 +1,5 @@
+run,skipped,new_lines,changed_lines,fact_rows,net_sales
+1 first load,False,114948,0,114948,840424357.49
+2 second batch,False,7272,100,122220,893392853.51
+3 rerun same batch,True,0,0,122220,893392853.51
+4 forced replay,False,0,0,122220,893392853.51

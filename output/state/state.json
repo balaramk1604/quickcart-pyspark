@@ -1,0 +1,61 @@
+{
+  "batches": {
+    "batch_1": {
+      "fingerprint": "f0d0cbb04efe0635f34dc0b5b97af6f3",
+      "upsert": {
+        "orders": {
+          "new": 114948,
+          "changed": 0
+        },
+        "customers": {
+          "new": 8000,
+          "changed": 0
+        },
+        "products": {
+          "new": 500,
+          "changed": 0
+        },
+        "payments": {
+          "new": 41007,
+          "changed": 0
+        },
+        "deliveries": {
+          "new": 38413,
+          "changed": 0
+        }
+      },
+      "late_or_corrected_rows": 0,
+      "fact_rows": 114948,
+      "net_sales": "840424357.49",
+      "watermark_after": "2026-11-30",
+      "processed_at": "2026-12-25T04:00:10.463064+00:00"
+    },
+    "batch_2": {
+      "fingerprint": "db0d264749288ed21fbcb0e2cdfdf9a6",
+      "upsert": {
+        "orders": {
+          "new": 0,
+          "changed": 0
+        },
+        "customers": {
+          "new": 0,
+          "changed": 0
+        },
+        "payments": {
+          "new": 0,
+          "changed": 0
+        },
+        "deliveries": {
+          "new": 0,
+          "changed": 0
+        }
+      },
+      "late_or_corrected_rows": 7372,
+      "fact_rows": 122220,
+      "net_sales": "893392853.51",
+      "watermark_after": "2026-12-10",
+      "processed_at": "2026-12-25T04:00:58.567842+00:00"
+    }
+  },
+  "watermark_order_date": "2026-12-10"
+}

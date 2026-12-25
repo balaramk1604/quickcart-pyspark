@@ -1,0 +1,64 @@
+== Physical Plan ==
+* Project (11)
++- * SortMergeJoin LeftOuter (10)
+   :- * Sort (4)
+   :  +- Exchange (3)
+   :     +- * ColumnarToRow (2)
+   :        +- Scan parquet  (1)
+   +- * Sort (9)
+      +- Exchange (8)
+         +- * Filter (7)
+            +- * ColumnarToRow (6)
+               +- Scan parquet  (5)
+
+
+(1) Scan parquet 
+Output [12]: [order_id#124859, product_id#124860, order_date#124861, customer_id#124862, quantity#124863, unit_price#124864, discount#124865, channel#124866, city#124867, gross_amount#124868, net_sales#124869, order_month#124872]
+Batched: true
+Location: InMemoryFileIndex [file:/home/nandu/quickcart/output/accepted/orders]
+ReadSchema: struct<order_id:string,product_id:string,order_date:date,customer_id:string,quantity:int,unit_price:decimal(12,2),discount:decimal(12,2),channel:string,city:string,gross_amount:decimal(14,2),net_sales:decimal(14,2)>
+
+(2) ColumnarToRow [codegen id : 1]
+Input [12]: [order_id#124859, product_id#124860, order_date#124861, customer_id#124862, quantity#124863, unit_price#124864, discount#124865, channel#124866, city#124867, gross_amount#124868, net_sales#124869, order_month#124872]
+
+(3) Exchange
+Input [12]: [order_id#124859, product_id#124860, order_date#124861, customer_id#124862, quantity#124863, unit_price#124864, discount#124865, channel#124866, city#124867, gross_amount#124868, net_sales#124869, order_month#124872]
+Arguments: hashpartitioning(product_id#124860, 8), ENSURE_REQUIREMENTS, [plan_id=42812]
+
+(4) Sort [codegen id : 2]
+Input [12]: [order_id#124859, product_id#124860, order_date#124861, customer_id#124862, quantity#124863, unit_price#124864, discount#124865, channel#124866, city#124867, gross_amount#124868, net_sales#124869, order_month#124872]
+Arguments: [product_id#124860 ASC NULLS FIRST], false, 0
+
+(5) Scan parquet 
+Output [7]: [product_id#124874, product_name#124875, category#124876, brand#124877, list_price#124878, active_flag#124879, quality_issue#124880]
+Batched: true
+Location: InMemoryFileIndex [file:/home/nandu/quickcart/output/accepted/products]
+PushedFilters: [IsNotNull(product_id)]
+ReadSchema: struct<product_id:string,product_name:string,category:string,brand:string,list_price:decimal(12,2),active_flag:string,quality_issue:string>
+
+(6) ColumnarToRow [codegen id : 3]
+Input [7]: [product_id#124874, product_name#124875, category#124876, brand#124877, list_price#124878, active_flag#124879, quality_issue#124880]
+
+(7) Filter [codegen id : 3]
+Input [7]: [product_id#124874, product_name#124875, category#124876, brand#124877, list_price#124878, active_flag#124879, quality_issue#124880]
+Condition : isnotnull(product_id#124874)
+
+(8) Exchange
+Input [7]: [product_id#124874, product_name#124875, category#124876, brand#124877, list_price#124878, active_flag#124879, quality_issue#124880]
+Arguments: hashpartitioning(product_id#124874, 8), ENSURE_REQUIREMENTS, [plan_id=42821]
+
+(9) Sort [codegen id : 4]
+Input [7]: [product_id#124874, product_name#124875, category#124876, brand#124877, list_price#124878, active_flag#124879, quality_issue#124880]
+Arguments: [product_id#124874 ASC NULLS FIRST], false, 0
+
+(10) SortMergeJoin [codegen id : 5]
+Left keys [1]: [product_id#124860]
+Right keys [1]: [product_id#124874]
+Join type: LeftOuter
+Join condition: None
+
+(11) Project [codegen id : 5]
+Output [18]: [product_id#124860, order_id#124859, order_date#124861, customer_id#124862, quantity#124863, unit_price#124864, discount#124865, channel#124866, city#124867, gross_amount#124868, net_sales#124869, order_month#124872, product_name#124875, category#124876, brand#124877, list_price#124878, active_flag#124879, quality_issue#124880]
+Input [19]: [order_id#124859, product_id#124860, order_date#124861, customer_id#124862, quantity#124863, unit_price#124864, discount#124865, channel#124866, city#124867, gross_amount#124868, net_sales#124869, order_month#124872, product_id#124874, product_name#124875, category#124876, brand#124877, list_price#124878, active_flag#124879, quality_issue#124880]
+
+

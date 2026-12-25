@@ -1,0 +1,152 @@
+2026-12-25 03:59:21,521 INFO === Batch batch_1 started (watermark=None) ===
+2026-12-25 03:59:25,900 INFO orders: rows=116682 malformed=40 nulls={'order_id': 100, 'order_date': 0, 'customer_id': 100, 'product_id': 0, 'quantity': 0, 'unit_price': 40, 'discount': 40, 'channel': 40, 'city': 140}
+2026-12-25 03:59:25,902 INFO orders schema: struct<order_id:string,order_date:string,customer_id:string,product_id:string,quantity:string,unit_price:string,discount:string,channel:string,city:string,_corrupt_record:string>
+2026-12-25 03:59:26,645 INFO customers: rows=8050 malformed=0 nulls={'customer_id': 0, 'customer_name': 0, 'email': 63, 'city': 0, 'customer_segment': 0, 'registration_date': 0}
+2026-12-25 03:59:26,647 INFO customers schema: struct<customer_id:string,customer_name:string,email:string,city:string,customer_segment:string,registration_date:string,_corrupt_record:string>
+2026-12-25 03:59:27,145 INFO products: rows=505 malformed=0 nulls={'product_id': 0, 'product_name': 0, 'category': 0, 'brand': 0, 'list_price': 0, 'active_flag': 0}
+2026-12-25 03:59:27,147 INFO products schema: struct<product_id:string,product_name:string,category:string,brand:string,list_price:string,active_flag:string,_corrupt_record:string>
+2026-12-25 03:59:27,659 INFO payments: rows=41337 malformed=0 nulls={'payment_id': 0, 'order_id': 0, 'payment_date': 0, 'payment_method': 0, 'payment_amount': 0, 'payment_status': 0}
+2026-12-25 03:59:27,660 INFO payments schema: struct<payment_id:string,order_id:string,payment_date:string,payment_method:string,payment_amount:string,payment_status:string,_corrupt_record:string>
+2026-12-25 03:59:28,131 INFO deliveries: rows=38573 malformed=0 nulls={'delivery_id': 0, 'order_id': 0, 'dispatch_date': 2256, 'delivery_date': 4561, 'delivery_status': 0, 'courier_partner': 0}
+2026-12-25 03:59:28,132 INFO deliveries schema: struct<delivery_id:string,order_id:string,dispatch_date:string,delivery_date:string,delivery_status:string,courier_partner:string,_corrupt_record:string>
+2026-12-25 03:59:38,036 INFO orders: source=116682 accepted=114948 rejected=1734 {'new': 114948, 'changed': 0}
+2026-12-25 03:59:40,165 INFO customers: source=8050 accepted=8000 rejected=50 {'new': 8000, 'changed': 0}
+2026-12-25 03:59:41,714 INFO products: source=505 accepted=500 rejected=5 {'new': 500, 'changed': 0}
+2026-12-25 03:59:43,765 INFO payments: source=41337 accepted=41007 rejected=330 {'new': 41007, 'changed': 0}
+2026-12-25 03:59:45,603 INFO deliveries: source=38573 accepted=38413 rejected=160 {'new': 38413, 'changed': 0}
+2026-12-25 03:59:52,997 INFO Output written: daily_sales
+2026-12-25 03:59:53,692 INFO Output written: monthly_sales
+2026-12-25 03:59:54,329 INFO Output written: category_channel_sales
+2026-12-25 03:59:54,773 INFO Output written: top_products_by_category
+2026-12-25 03:59:55,761 INFO Output written: top_customers_by_city
+2026-12-25 03:59:56,166 INFO Output written: running_daily_revenue
+2026-12-25 03:59:56,779 INFO Output written: latest_order_per_customer
+2026-12-25 03:59:57,053 INFO Output written: customer_summary
+2026-12-25 03:59:58,527 INFO Output written: order_summary
+2026-12-25 03:59:59,270 INFO Output written: payment_status_summary
+2026-12-25 04:00:00,043 INFO Output written: delivery_summary
+2026-12-25 04:00:00,536 INFO Output written: orders_missing_payment
+2026-12-25 04:00:00,850 INFO Output written: orders_missing_delivery
+2026-12-25 04:00:01,495 INFO Output written: unmatched_payments
+2026-12-25 04:00:01,931 INFO Output written: unmatched_deliveries
+2026-12-25 04:00:02,212 INFO Output written: unmatched_customer_lines
+2026-12-25 04:00:02,481 INFO Output written: unmatched_product_lines
+2026-12-25 04:00:04,933 INFO SQL check 01_row_counts done
+2026-12-25 04:00:05,546 INFO SQL check 02_duplicate_order_lines done
+2026-12-25 04:00:05,755 INFO SQL check 03_ids_absent_from_master done
+2026-12-25 04:00:05,958 INFO SQL check 04_net_sales_before_after done
+2026-12-25 04:00:06,912 INFO SQL check 05_orders_with_multiple_payments done
+2026-12-25 04:00:07,210 INFO SQL check 06_missing_payment_or_delivery done
+2026-12-25 04:00:07,702 INFO SQL check 07_top_product_mismatches done
+2026-12-25 04:00:08,061 INFO SQL check 08_top_customer_mismatches done
+2026-12-25 04:00:10,373 INFO CHECK source_equals_accepted_plus_rejected     PASS
+2026-12-25 04:00:10,373 INFO CHECK joins_did_not_multiply_rows              PASS
+2026-12-25 04:00:10,373 INFO CHECK no_duplicate_order_lines                 PASS
+2026-12-25 04:00:10,373 INFO CHECK net_sales_fact                           PASS
+2026-12-25 04:00:10,373 INFO CHECK net_sales_daily                          PASS
+2026-12-25 04:00:10,373 INFO CHECK net_sales_category_channel               PASS
+2026-12-25 04:00:10,373 INFO CHECK net_sales_order_grain                    PASS
+2026-12-25 04:00:10,373 INFO CHECK top_products_verified                    PASS
+2026-12-25 04:00:10,374 INFO CHECK top_customers_verified                   PASS
+2026-12-25 04:00:10,463 INFO === Batch batch_1 finished: fact_rows=114948 net_sales=840424357.49 ===
+2026-12-25 04:00:10,696 INFO === Batch batch_2 started (watermark=2026-11-30) ===
+2026-12-25 04:00:11,087 INFO orders: rows=7372 malformed=0 nulls={'order_id': 0, 'order_date': 0, 'customer_id': 0, 'product_id': 0, 'quantity': 0, 'unit_price': 0, 'discount': 0, 'channel': 0, 'city': 0}
+2026-12-25 04:00:11,088 INFO orders schema: struct<order_id:string,order_date:string,customer_id:string,product_id:string,quantity:string,unit_price:string,discount:string,channel:string,city:string,_corrupt_record:string>
+2026-12-25 04:00:11,300 INFO customers: rows=60 malformed=0 nulls={'customer_id': 0, 'customer_name': 0, 'email': 0, 'city': 0, 'customer_segment': 0, 'registration_date': 0}
+2026-12-25 04:00:11,301 INFO customers schema: struct<customer_id:string,customer_name:string,email:string,city:string,customer_segment:string,registration_date:string,_corrupt_record:string>
+2026-12-25 04:00:11,301 INFO products: no file in this batch
+2026-12-25 04:00:11,515 INFO payments: rows=2562 malformed=0 nulls={'payment_id': 0, 'order_id': 0, 'payment_date': 0, 'payment_method': 0, 'payment_amount': 0, 'payment_status': 0}
+2026-12-25 04:00:11,516 INFO payments schema: struct<payment_id:string,order_id:string,payment_date:string,payment_method:string,payment_amount:string,payment_status:string,_corrupt_record:string>
+2026-12-25 04:00:11,742 INFO deliveries: rows=2390 malformed=0 nulls={'delivery_id': 0, 'order_id': 0, 'dispatch_date': 165, 'delivery_date': 301, 'delivery_status': 0, 'courier_partner': 0}
+2026-12-25 04:00:11,743 INFO deliveries schema: struct<delivery_id:string,order_id:string,dispatch_date:string,delivery_date:string,delivery_status:string,courier_partner:string,_corrupt_record:string>
+2026-12-25 04:00:15,396 INFO orders: source=7372 accepted=7372 rejected=0 {'new': 7272, 'changed': 100}
+2026-12-25 04:00:17,035 INFO customers: source=60 accepted=60 rejected=0 {'new': 0, 'changed': 58}
+2026-12-25 04:00:18,613 INFO payments: source=2562 accepted=2562 rejected=0 {'new': 2562, 'changed': 0}
+2026-12-25 04:00:20,048 INFO deliveries: source=2390 accepted=2390 rejected=0 {'new': 2390, 'changed': 0}
+2026-12-25 04:00:24,062 INFO Output written: daily_sales
+2026-12-25 04:00:24,556 INFO Output written: monthly_sales
+2026-12-25 04:00:25,190 INFO Output written: category_channel_sales
+2026-12-25 04:00:25,583 INFO Output written: top_products_by_category
+2026-12-25 04:00:26,546 INFO Output written: top_customers_by_city
+2026-12-25 04:00:26,972 INFO Output written: running_daily_revenue
+2026-12-25 04:00:27,474 INFO Output written: latest_order_per_customer
+2026-12-25 04:00:27,683 INFO Output written: customer_summary
+2026-12-25 04:00:28,941 INFO Output written: order_summary
+2026-12-25 04:00:29,373 INFO Output written: payment_status_summary
+2026-12-25 04:00:29,882 INFO Output written: delivery_summary
+2026-12-25 04:00:30,139 INFO Output written: orders_missing_payment
+2026-12-25 04:00:30,357 INFO Output written: orders_missing_delivery
+2026-12-25 04:00:30,736 INFO Output written: unmatched_payments
+2026-12-25 04:00:31,069 INFO Output written: unmatched_deliveries
+2026-12-25 04:00:31,281 INFO Output written: unmatched_customer_lines
+2026-12-25 04:00:31,490 INFO Output written: unmatched_product_lines
+2026-12-25 04:00:32,698 INFO SQL check 01_row_counts done
+2026-12-25 04:00:32,856 INFO SQL check 02_duplicate_order_lines done
+2026-12-25 04:00:33,021 INFO SQL check 03_ids_absent_from_master done
+2026-12-25 04:00:33,164 INFO SQL check 04_net_sales_before_after done
+2026-12-25 04:00:33,877 INFO SQL check 05_orders_with_multiple_payments done
+2026-12-25 04:00:34,114 INFO SQL check 06_missing_payment_or_delivery done
+2026-12-25 04:00:34,522 INFO SQL check 07_top_product_mismatches done
+2026-12-25 04:00:34,788 INFO SQL check 08_top_customer_mismatches done
+2026-12-25 04:00:36,767 INFO CHECK source_equals_accepted_plus_rejected     PASS
+2026-12-25 04:00:36,767 INFO CHECK joins_did_not_multiply_rows              PASS
+2026-12-25 04:00:36,767 INFO CHECK no_duplicate_order_lines                 PASS
+2026-12-25 04:00:36,767 INFO CHECK net_sales_fact                           PASS
+2026-12-25 04:00:36,767 INFO CHECK net_sales_daily                          PASS
+2026-12-25 04:00:36,767 INFO CHECK net_sales_category_channel               PASS
+2026-12-25 04:00:36,767 INFO CHECK net_sales_order_grain                    PASS
+2026-12-25 04:00:36,767 INFO CHECK top_products_verified                    PASS
+2026-12-25 04:00:36,767 INFO CHECK top_customers_verified                   PASS
+2026-12-25 04:00:36,839 INFO === Batch batch_2 finished: fact_rows=122220 net_sales=893392853.51 ===
+2026-12-25 04:00:37,060 INFO Batch batch_2 already processed with identical files - skipping
+2026-12-25 04:00:37,209 INFO === Batch batch_2 started (watermark=2026-12-10) ===
+2026-12-25 04:00:37,478 INFO orders: rows=7372 malformed=0 nulls={'order_id': 0, 'order_date': 0, 'customer_id': 0, 'product_id': 0, 'quantity': 0, 'unit_price': 0, 'discount': 0, 'channel': 0, 'city': 0}
+2026-12-25 04:00:37,479 INFO orders schema: struct<order_id:string,order_date:string,customer_id:string,product_id:string,quantity:string,unit_price:string,discount:string,channel:string,city:string,_corrupt_record:string>
+2026-12-25 04:00:37,689 INFO customers: rows=60 malformed=0 nulls={'customer_id': 0, 'customer_name': 0, 'email': 0, 'city': 0, 'customer_segment': 0, 'registration_date': 0}
+2026-12-25 04:00:37,690 INFO customers schema: struct<customer_id:string,customer_name:string,email:string,city:string,customer_segment:string,registration_date:string,_corrupt_record:string>
+2026-12-25 04:00:37,690 INFO products: no file in this batch
+2026-12-25 04:00:37,857 INFO payments: rows=2562 malformed=0 nulls={'payment_id': 0, 'order_id': 0, 'payment_date': 0, 'payment_method': 0, 'payment_amount': 0, 'payment_status': 0}
+2026-12-25 04:00:37,857 INFO payments schema: struct<payment_id:string,order_id:string,payment_date:string,payment_method:string,payment_amount:string,payment_status:string,_corrupt_record:string>
+2026-12-25 04:00:38,065 INFO deliveries: rows=2390 malformed=0 nulls={'delivery_id': 0, 'order_id': 0, 'dispatch_date': 165, 'delivery_date': 301, 'delivery_status': 0, 'courier_partner': 0}
+2026-12-25 04:00:38,066 INFO deliveries schema: struct<delivery_id:string,order_id:string,dispatch_date:string,delivery_date:string,delivery_status:string,courier_partner:string,_corrupt_record:string>
+2026-12-25 04:00:39,840 INFO orders: source=7372 accepted=7372 rejected=0 {'new': 0, 'changed': 0}
+2026-12-25 04:00:40,758 INFO customers: source=60 accepted=60 rejected=0 {'new': 0, 'changed': 0}
+2026-12-25 04:00:41,672 INFO payments: source=2562 accepted=2562 rejected=0 {'new': 0, 'changed': 0}
+2026-12-25 04:00:42,532 INFO deliveries: source=2390 accepted=2390 rejected=0 {'new': 0, 'changed': 0}
+2026-12-25 04:00:46,243 INFO Output written: daily_sales
+2026-12-25 04:00:46,779 INFO Output written: monthly_sales
+2026-12-25 04:00:47,450 INFO Output written: category_channel_sales
+2026-12-25 04:00:47,821 INFO Output written: top_products_by_category
+2026-12-25 04:00:48,822 INFO Output written: top_customers_by_city
+2026-12-25 04:00:49,120 INFO Output written: running_daily_revenue
+2026-12-25 04:00:49,691 INFO Output written: latest_order_per_customer
+2026-12-25 04:00:49,937 INFO Output written: customer_summary
+2026-12-25 04:00:51,170 INFO Output written: order_summary
+2026-12-25 04:00:51,594 INFO Output written: payment_status_summary
+2026-12-25 04:00:52,104 INFO Output written: delivery_summary
+2026-12-25 04:00:52,375 INFO Output written: orders_missing_payment
+2026-12-25 04:00:52,606 INFO Output written: orders_missing_delivery
+2026-12-25 04:00:53,012 INFO Output written: unmatched_payments
+2026-12-25 04:00:53,286 INFO Output written: unmatched_deliveries
+2026-12-25 04:00:53,455 INFO Output written: unmatched_customer_lines
+2026-12-25 04:00:53,629 INFO Output written: unmatched_product_lines
+2026-12-25 04:00:54,840 INFO SQL check 01_row_counts done
+2026-12-25 04:00:55,011 INFO SQL check 02_duplicate_order_lines done
+2026-12-25 04:00:55,187 INFO SQL check 03_ids_absent_from_master done
+2026-12-25 04:00:55,345 INFO SQL check 04_net_sales_before_after done
+2026-12-25 04:00:55,886 INFO SQL check 05_orders_with_multiple_payments done
+2026-12-25 04:00:56,121 INFO SQL check 06_missing_payment_or_delivery done
+2026-12-25 04:00:56,449 INFO SQL check 07_top_product_mismatches done
+2026-12-25 04:00:56,712 INFO SQL check 08_top_customer_mismatches done
+2026-12-25 04:00:58,495 INFO CHECK source_equals_accepted_plus_rejected     PASS
+2026-12-25 04:00:58,496 INFO CHECK joins_did_not_multiply_rows              PASS
+2026-12-25 04:00:58,496 INFO CHECK no_duplicate_order_lines                 PASS
+2026-12-25 04:00:58,496 INFO CHECK net_sales_fact                           PASS
+2026-12-25 04:00:58,496 INFO CHECK net_sales_daily                          PASS
+2026-12-25 04:00:58,496 INFO CHECK net_sales_category_channel               PASS
+2026-12-25 04:00:58,496 INFO CHECK net_sales_order_grain                    PASS
+2026-12-25 04:00:58,496 INFO CHECK top_products_verified                    PASS
+2026-12-25 04:00:58,496 INFO CHECK top_customers_verified                   PASS
+2026-12-25 04:00:58,568 INFO === Batch batch_2 finished: fact_rows=122220 net_sales=893392853.51 ===
+2026-12-25 04:00:59,630 INFO Idempotency proven. Starting performance lab
+2026-12-25 04:01:09,750 INFO Performance evidence written to /home/nandu/quickcart/output/reports/performance

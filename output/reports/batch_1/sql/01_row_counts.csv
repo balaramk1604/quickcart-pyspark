@@ -1,0 +1,5 @@
+metric,value
+source_order_rows_this_batch,116682
+rejected_order_rows_this_batch,1734
+accepted_lines_all_batches,114948
+final_fact_rows,114948

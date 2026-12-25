@@ -1,0 +1,5 @@
+rule_id,severity,reason,count
+DQ03,HIGH,Conflicting status: delivered but not paid,2554
+DQ04,MEDIUM,Unusually high order value (> 200000),18
+DQ05,HIGH,Delivery date earlier than dispatch date,77
+DQ07,MEDIUM,Paid amount differs from accepted order value,984

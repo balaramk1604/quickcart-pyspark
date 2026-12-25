@@ -1,0 +1,6 @@
+dataset,source,accepted,rejected,new,changed,unchanged
+orders,116682,114948,1734,114948,0,0
+customers,8050,8000,50,8000,0,0
+products,505,500,5,500,0,0
+payments,41337,41007,330,41007,0,0
+deliveries,38573,38413,160,38413,0,0

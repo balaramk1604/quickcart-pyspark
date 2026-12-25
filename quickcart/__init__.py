@@ -1,0 +1,1 @@
+"""QuickCart PySpark analytics pipeline."""

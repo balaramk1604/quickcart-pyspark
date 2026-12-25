@@ -1,0 +1,9 @@
+{
+  "input_dir": "data",
+  "output_dir": "output",
+  "log_dir": "logs",
+  "master": "local[*]",
+  "driver_memory": "4g",
+  "shuffle_partitions": 8,
+  "high_value_threshold": 200000
+}

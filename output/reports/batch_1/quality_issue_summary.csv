@@ -1,0 +1,7 @@
+rule_id,severity,reason,count
+DQ01,HIGH,Duplicate payment reference,200
+DQ02,HIGH,More than one successful payment for an order,1
+DQ03,HIGH,Conflicting status: delivered but not paid,2410
+DQ04,MEDIUM,Unusually high order value (> 200000),18
+DQ05,HIGH,Delivery date earlier than dispatch date,77
+DQ07,MEDIUM,Paid amount differs from accepted order value,952

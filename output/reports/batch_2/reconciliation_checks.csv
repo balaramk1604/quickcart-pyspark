@@ -1,0 +1,10 @@
+check,result
+source_equals_accepted_plus_rejected,PASS
+joins_did_not_multiply_rows,PASS
+no_duplicate_order_lines,PASS
+net_sales_fact,PASS
+net_sales_daily,PASS
+net_sales_category_channel,PASS
+net_sales_order_grain,PASS
+top_products_verified,PASS
+top_customers_verified,PASS
